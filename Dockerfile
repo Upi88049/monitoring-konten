@@ -1,3 +1,10 @@
+FROM node:22-alpine AS assets
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci
+COPY . .
+RUN npm run build
+
 FROM php:8.3-apache
 
 # 1. Install dependencies sistem dan ekstensi PHP untuk Laravel + MySQL
@@ -8,7 +15,8 @@ RUN apt-get update && apt-get install -y \
     libpng-dev \
     libonig-dev \
     libxml2-dev \
-    && docker-php-ext-install pdo_mysql mbstring exif pcntl bcmath gd \
+    libzip-dev \
+    && docker-php-ext-install pdo_mysql mbstring exif pcntl bcmath gd zip \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
 
 # 2. Aktifkan mod_rewrite Apache & arahkan DocumentRoot ke folder /public
@@ -21,6 +29,7 @@ RUN sed -ri -e 's!/var/www/!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/apache2.conf
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 WORKDIR /var/www/html
 COPY . .
+COPY --from=assets /app/public/build /var/www/html/public/build
 
 # 4. Install package Laravel (production) & atur hak akses folder storage
 RUN composer install --no-dev --optimize-autoloader
