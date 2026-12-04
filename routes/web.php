@@ -30,8 +30,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::delete('/pillars', [ContentLogController::class, 'destroyPillar'])->name('pillars.destroy')->middleware('can:content_logs.create');
 
     // Integrasi Data (Import & Export)
+    Route::get('/import/template', [ContentImportExportController::class, 'downloadTemplate'])->name('import.template')->middleware('can:import.create');
     Route::post('/import/upload', [ContentImportExportController::class, 'upload'])->name('import.upload')->middleware('can:import.create');
-    Route::post('/import/default', [ContentImportExportController::class, 'importOriginal'])->name('import.default')->middleware('can:import.create');
     Route::get('/export/csv', [ContentImportExportController::class, 'exportCsv'])->name('export.csv')->middleware('can:export.view');
 
     // Riwayat Audit Trail (Log Aktivitas)

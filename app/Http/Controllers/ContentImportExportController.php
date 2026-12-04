@@ -2,25 +2,37 @@
 
 namespace App\Http\Controllers;
 
+use App\Exports\ContentLogTemplateExport;
+use App\Imports\ContentLogImport;
 use App\Models\ContentLog;
 use App\Services\ActivityLogger;
-use App\Services\ExcelImportService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Maatwebsite\Excel\Facades\Excel;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 use Throwable;
 
 class ContentImportExportController extends Controller
 {
-    public function __construct(public ExcelImportService $importService) {}
+    /**
+     * Unduh template Excel untuk import data konten.
+     */
+    public function downloadTemplate(): BinaryFileResponse
+    {
+        return Excel::download(
+            new ContentLogTemplateExport,
+            'Template_Import_Konten_Dharma_Group.xlsx'
+        );
+    }
 
     /**
-     * Upload dan import file Excel (.xlsx).
+     * Upload dan import file Excel (.xlsx / .xls).
      */
     public function upload(Request $request): RedirectResponse
     {
         $request->validate([
-            'excel_file' => 'required|file|mimes:xlsx,zip|max:20480',
+            'excel_file' => 'required|file|mimes:xlsx,xls|max:20480',
         ]);
 
         $file = $request->file('excel_file');
@@ -29,7 +41,9 @@ class ContentImportExportController extends Controller
         }
 
         try {
-            $result = $this->importService->import($file->getRealPath());
+            $import = new ContentLogImport;
+            Excel::import($import, $file);
+            $result = $import->getSummary();
 
             ActivityLogger::log(
                 action: 'excel_import',
@@ -46,32 +60,6 @@ class ContentImportExportController extends Controller
             return back()->with('success', $message);
         } catch (Throwable $e) {
             return back()->with('error', 'Gagal memproses file Excel: '.$e->getMessage());
-        }
-    }
-
-    /**
-     * Import otomatis dari file master rekap bawaan (public/data).
-     */
-    public function importOriginal(): RedirectResponse
-    {
-        $filePath = public_path('data/Copy_of_Master_Rekap_Konten_Dharma_Group_Copy.xlsx');
-
-        try {
-            $result = $this->importService->import($filePath);
-
-            ActivityLogger::log(
-                action: 'excel_import',
-                module: 'Integrasi Data',
-                description: "Sinkronisasi master data Excel otomatis: {$result['imported']} data baru, {$result['updated']} data diperbarui.",
-                properties: ['imported' => $result['imported'], 'updated' => $result['updated'], 'file' => 'Master_Rekap_Konten_Dharma_Group.xlsx']
-            );
-
-            return back()->with(
-                'success',
-                "Sinkronisasi master data Excel selesai: {$result['imported']} data baru, {$result['updated']} data diperbarui."
-            );
-        } catch (Throwable $e) {
-            return back()->with('error', 'Gagal memproses file: '.$e->getMessage());
         }
     }
 

@@ -3,57 +3,88 @@
 namespace Tests\Feature;
 
 use App\Enums\ContentPillar;
+use App\Enums\ContentType;
+use App\Exports\ContentLogTemplateExport;
+use App\Imports\ContentLogImport;
 use App\Models\ContentLog;
-use App\Services\ExcelImportService;
+use App\Models\Role;
+use App\Models\User;
+use Database\Seeders\RolePermissionSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Maatwebsite\Excel\Facades\Excel;
 use Tests\TestCase;
 
 class ExcelImportTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_import_service_imports_all_44_records_from_master_file(): void
+    private User $adminUser;
+
+    protected function setUp(): void
     {
-        $filePath = public_path('data/Copy_of_Master_Rekap_Konten_Dharma_Group_Copy.xlsx');
-        $this->assertFileExists($filePath);
+        parent::setUp();
 
-        $service = app(ExcelImportService::class);
-        $result = $service->import($filePath);
-
-        $this->assertEquals(44, $result['total_found']);
-        $this->assertEquals(44, $result['imported']);
-        $this->assertEmpty($result['errors']);
-        $this->assertEquals(44, ContentLog::count());
-
-        // Verifikasi sampel baris "Gen Z to Factory!"
-        $log = ContentLog::where('title', 'Gen Z to Factory!')->first();
-        $this->assertNotNull($log);
-        $this->assertEquals(ContentPillar::EmployerBranding, $log->pillar);
-        $this->assertEquals(10419, $log->views_h30);
-        $this->assertEquals(170, $log->total_interactions);
-        $this->assertEquals(1.6316, (float) $log->engagement_rate);
+        $this->seed(RolePermissionSeeder::class);
+        $role = Role::where('name', 'super_admin')->firstOrFail();
+        $this->adminUser = User::factory()->create(['role_id' => $role->id]);
     }
 
-    public function test_import_service_is_idempotent(): void
+    public function test_authorized_user_can_download_excel_template(): void
     {
-        $filePath = public_path('data/Copy_of_Master_Rekap_Konten_Dharma_Group_Copy.xlsx');
-        $service = app(ExcelImportService::class);
+        $response = $this->actingAs($this->adminUser)->get(route('import.template'));
 
-        $first = $service->import($filePath);
-        $this->assertEquals(44, $first['imported']);
-
-        $second = $service->import($filePath);
-        $this->assertEquals(0, $second['imported']);
-        $this->assertEquals(44, $second['updated']);
-        $this->assertEquals(44, ContentLog::count());
+        $response->assertStatus(200);
+        $response->assertHeader(
+            'content-disposition',
+            'attachment; filename=Template_Import_Konten_Dharma_Group.xlsx'
+        );
     }
 
-    public function test_artisan_command_imports_successfully(): void
+    public function test_generated_template_can_be_imported_and_is_idempotent(): void
     {
-        $this->artisan('content:import')
-            ->expectsOutputToContain('Total Konten Ditemukan')
-            ->assertExitCode(0);
+        $binaryContent = Excel::raw(new ContentLogTemplateExport, \Maatwebsite\Excel\Excel::XLSX);
+        $tempFile = tempnam(sys_get_temp_dir(), 'tpl_');
+        $xlsxPath = $tempFile.'.xlsx';
+        rename($tempFile, $xlsxPath);
+        file_put_contents($xlsxPath, $binaryContent);
 
-        $this->assertEquals(44, ContentLog::count());
+        try {
+            $upload = new UploadedFile(
+                $xlsxPath,
+                'template.xlsx',
+                'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+                null,
+                true
+            );
+
+            $response = $this->actingAs($this->adminUser)->post(route('import.upload'), [
+                'excel_file' => $upload,
+            ]);
+
+            $response->assertRedirect();
+            $response->assertSessionHas('success');
+            $this->assertEquals(1, ContentLog::count());
+
+            $log = ContentLog::first();
+            $this->assertNotNull($log);
+            $this->assertEquals('Contoh: Behind the Scene Dharma Group', $log->title);
+            $this->assertEquals(ContentType::Reels, $log->content_type);
+            $this->assertEquals(ContentPillar::EmployerBranding, $log->pillar);
+            $this->assertEquals(1000, $log->views_h30);
+            $this->assertEquals(163, $log->total_interactions);
+
+            // Re-import file yang sama harus memperbarui (idempotent) bukan menduplikasi
+            $import = new ContentLogImport;
+            Excel::import($import, $xlsxPath);
+            $summary = $import->getSummary();
+
+            $this->assertEquals(0, $summary['imported']);
+            $this->assertEquals(1, $summary['updated']);
+            $this->assertEmpty($summary['errors']);
+            $this->assertEquals(1, ContentLog::count());
+        } finally {
+            @unlink($xlsxPath);
+        }
     }
 }

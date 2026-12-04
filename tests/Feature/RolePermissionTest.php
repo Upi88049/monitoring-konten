@@ -110,7 +110,8 @@ class RolePermissionTest extends TestCase
     {
         $this->actingAs($this->viewerUser);
 
-        $this->post(route('import.default'))->assertStatus(403);
+        $this->get(route('import.template'))->assertStatus(403);
+        $this->post(route('import.upload'))->assertStatus(403);
     }
 
     public function test_viewer_can_export_csv(): void

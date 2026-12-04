@@ -416,25 +416,24 @@
             </div>
             
             <div class="py-4 space-y-4">
-                <!-- One Click Default Excel -->
-                <div class="p-4 rounded-xl bg-purple-50/60 border border-purple-100">
-                    <div class="font-semibold text-xs text-purple-900 mb-1">Opsi 1: Sinkronisasi Master Spreadsheet Bawaan</div>
-                    <p class="text-xs text-purple-700 mb-3">Otomatis membaca file <code class="bg-white px-1 py-0.5 rounded text-purple-900 font-mono">public/data/Copy_of_Master_Rekap_Konten_Dharma_Group_Copy.xlsx</code> (44 konten).</p>
-                    <form action="{{ route('import.default') }}" method="POST">
-                        @csrf
-                        <button type="submit" class="px-4 py-2 bg-purple-700 hover:bg-purple-800 text-white text-xs font-semibold rounded-lg shadow-xs transition">
-                            Sinkronisasi File Master Bawaan
-                        </button>
-                    </form>
+                <!-- Download Template -->
+                <div class="p-4 rounded-xl bg-purple-50/60 border border-purple-100 flex items-center justify-between gap-4">
+                    <div>
+                        <div class="font-semibold text-xs text-purple-900 mb-0.5">Template Import Excel</div>
+                        <p class="text-xs text-purple-700">Unduh format spreadsheet resmi lengkap dengan kolom & panduan pengisian.</p>
+                    </div>
+                    <a href="{{ route('import.template') }}" class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 bg-purple-700 hover:bg-purple-800 text-white text-xs font-semibold rounded-lg shadow-xs transition">
+                        Download Template
+                    </a>
                 </div>
 
-                <!-- Custom Upload -->
+                <!-- Upload File -->
                 <div class="p-4 rounded-xl bg-gray-50 border border-gray-200">
-                    <div class="font-semibold text-xs text-gray-800 mb-1">Opsi 2: Upload File Excel Baru (.xlsx)</div>
-                    <p class="text-xs text-gray-500 mb-3">Unggah spreadsheet rekapan konten Instagram terbaru yang memiliki lembar kerja <em>Log Konten</em>.</p>
+                    <div class="font-semibold text-xs text-gray-800 mb-1">Upload File Excel (.xlsx / .xls)</div>
+                    <p class="text-xs text-gray-500 mb-3">Unggah file Excel yang sudah diisi sesuai template untuk menambahkan atau memperbarui data konten.</p>
                     <form action="{{ route('import.upload') }}" method="POST" enctype="multipart/form-data">
                         @csrf
-                        <input type="file" name="excel_file" accept=".xlsx" required class="block w-full text-xs text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-purple-100 file:text-purple-700 hover:file:bg-purple-200 mb-3">
+                        <input type="file" name="excel_file" accept=".xlsx,.xls" required class="block w-full text-xs text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-purple-100 file:text-purple-700 hover:file:bg-purple-200 mb-3">
                         <button type="submit" class="px-4 py-2 bg-gray-900 hover:bg-black text-white text-xs font-semibold rounded-lg shadow-xs transition">
                             Upload & Import Data
                         </button>
