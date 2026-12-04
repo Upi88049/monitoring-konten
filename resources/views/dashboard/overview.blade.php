@@ -147,14 +147,9 @@
             <div>
                 <div class="flex items-baseline gap-2">
                     <span class="text-3xl font-extrabold text-gray-900 tracking-tight">{{ number_format($avgEngagementRate, 2) }}%</span>
-                    @if($avgEngagementRate >= $benchmarkER)
-                        <span class="text-xs font-bold text-green-700 bg-green-50 px-1.5 py-0.5 rounded">&uarr; Di atas Benchmark</span>
-                    @else
-                        <span class="text-xs font-bold text-rose-700 bg-rose-50 px-1.5 py-0.5 rounded">&darr; Di bawah</span>
-                    @endif
                 </div>
                 <div class="mt-2 text-xs text-gray-500">
-                    Target Benchmark: <strong class="text-gray-800">{{ $benchmarkER }}%</strong> &bull; Agg: <strong class="text-gray-800">{{ number_format($aggregateER, 2) }}%</strong>
+                    Agg: <strong class="text-gray-800">{{ number_format($aggregateER, 2) }}%</strong>
                 </div>
             </div>
         </div>
@@ -198,7 +193,6 @@
                     <h3 class="card-title text-base font-bold text-gray-900">KPI 2 — Tren Engagement Rate (ER %)</h3>
                     <p class="card-subtitle text-xs text-gray-500">{{ $chartSubtitleKPI2 }}</p>
                 </div>
-                <span class="text-[11px] font-semibold text-teal-700 bg-teal-50 px-2 py-1 rounded-md">Benchmark 1.72%</span>
             </div>
             <div id="chartMultiLineER" class="echart-container mt-3"></div>
         </div>
@@ -306,7 +300,6 @@
             const chartViews = @json($chartViews);
             const chartAggregateER = @json($chartAggregateER);
             const chartAverageER = @json($chartAverageER);
-            const chartBenchmark = @json($chartBenchmark);
 
             // 1. KPI 1: Combo Chart (Engagement Bar + Views Line)
             const comboEl = document.getElementById('chartComboEngagement');
@@ -379,7 +372,7 @@
                 window.addEventListener('resize', () => chartCombo.resize());
             }
 
-            // 2. KPI 2: Multi-Line Chart (Aggregate ER vs Average ER vs Benchmark)
+            // 2. KPI 2: Multi-Line Chart (Aggregate ER vs Average ER)
             const lineEl = document.getElementById('chartMultiLineER');
             if (lineEl) {
                 const chartLine = echarts.init(lineEl, null, { renderer: 'canvas' });
@@ -402,7 +395,7 @@
                             return res;
                         }
                     },
-                    legend: { data: ['Monthly Aggregate ER', 'Average ER per Konten', 'Benchmark Dharma Group (1.72%)'], bottom: 0 },
+                    legend: { data: ['Monthly Aggregate ER', 'Average ER per Konten'], bottom: 0 },
                     grid: { top: '12%', left: '3%', right: '4%', bottom: chartCategories.length > 7 ? '22%' : '15%', containLabel: true },
                     xAxis: [{
                         type: 'category',
@@ -441,17 +434,6 @@
                             animationDuration: 900,
                             animationEasing: 'cubicOut',
                             data: chartAverageER
-                        },
-                        {
-                            name: 'Benchmark Dharma Group (1.72%)',
-                            type: 'line',
-                            symbol: 'none',
-                            lineStyle: { color: '#f43f5e', width: 2, type: 'dotted' },
-                            animationDelay: function () {
-                                return 150;
-                            },
-                            animationDuration: 700,
-                            data: chartBenchmark
                         }
                     ]
                 });

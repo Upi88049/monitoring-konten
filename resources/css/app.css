@@ -5,7 +5,7 @@
 @layer components {
     /* Dharma Group Card Component */
     .card {
-        @apply bg-white rounded-2xl border border-gray-200/80 shadow-xs transition-all;
+        @apply bg-white rounded-2xl border border-gray-200/80 shadow-xs transition-colors;
     }
 
     .card-title {
@@ -44,5 +44,222 @@
     .badge-danger {
         @apply bg-rose-50 text-rose-700 border border-rose-200/60;
     }
+}
+
+/* ==========================================================================
+   SweetAlert2 Smooth Modern Styling & Animations
+   ========================================================================== */
+
+@keyframes swal2-smooth-show {
+    0% {
+        opacity: 0;
+        transform: scale(0.94) translateY(6px);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes swal2-smooth-hide {
+    0% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0.96) translateY(4px);
+    }
+}
+
+@keyframes swal2-toast-smooth-show {
+    0% {
+        opacity: 0;
+        transform: translateY(-8px) scale(0.97);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes swal2-toast-smooth-hide {
+    0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-6px) scale(0.97);
+    }
+}
+
+/* Modal Alert Backdrop (Only for normal modal alerts, NEVER for toasts) */
+body:not(.swal2-toast-shown) .swal2-container.swal2-backdrop-show {
+    backdrop-filter: blur(4px) !important;
+    -webkit-backdrop-filter: blur(4px) !important;
+    background-color: rgba(15, 23, 42, 0.45) !important;
+}
+
+body:not(.swal2-toast-shown) .swal2-container.swal2-backdrop-hide {
+    backdrop-filter: blur(0px) !important;
+    -webkit-backdrop-filter: blur(0px) !important;
+    background-color: transparent !important;
+}
+
+/* Toast Container: Absolutely NO background or backdrop blur */
+body.swal2-toast-shown .swal2-container {
+    background-color: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    pointer-events: none !important;
+    top: 1.25rem !important;
+    right: 1.25rem !important;
+    padding: 0 !important;
+}
+
+/* Toast Notification (Clean Floating Card) */
+.swal2-popup.swal2-toast {
+    pointer-events: auto !important;
+    border-radius: 0.875rem !important;
+    padding: 0.75rem 1.15rem !important;
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: 0 10px 25px -3px rgba(15, 23, 42, 0.12), 0 4px 6px -4px rgba(15, 23, 42, 0.05) !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.625rem !important;
+    animation: swal2-toast-smooth-show 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
+}
+
+.swal2-popup.swal2-toast.swal2-hide {
+    animation: swal2-toast-smooth-hide 0.16s cubic-bezier(0.4, 0, 1, 1) forwards !important;
+}
+
+.swal2-toast .swal2-title {
+    font-size: 0.875rem !important;
+    font-weight: 500 !important;
+    color: #1e293b !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    line-height: 1.4 !important;
+}
+
+.swal2-toast .swal2-icon {
+    margin: 0 !important;
+    min-width: 1.6rem !important;
+    width: 1.6rem !important;
+    height: 1.6rem !important;
+    border-width: 2px !important;
+}
+
+.swal2-toast .swal2-icon .swal2-icon-content {
+    font-size: 0.9rem !important;
+}
+
+.swal2-toast .swal2-timer-progress-bar {
+    height: 3px !important;
+    background: #10b981 !important;
+    border-radius: 9999px !important;
+}
+
+/* Modal Popup Box */
+.swal2-popup:not(.swal2-toast) {
+    border-radius: 1.25rem !important;
+    padding: 1.75rem 1.5rem !important;
+    background-color: #ffffff !important;
+    border: 1px solid rgba(226, 232, 240, 0.9) !important;
+    box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.22), 0 0 0 1px rgba(15, 23, 42, 0.05) !important;
+}
+
+.swal2-popup.swal2-show:not(.swal2-toast) {
+    animation: swal2-smooth-show 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
+}
+
+.swal2-popup.swal2-hide:not(.swal2-toast) {
+    animation: swal2-smooth-hide 0.18s cubic-bezier(0.4, 0, 1, 1) forwards !important;
+}
+
+/* Custom Positioned Dialog (top-end positioned popup) */
+.swal2-container.swal2-top-end:not(.swal2-toast-shown) {
+    padding: 0 !important;
+}
+
+.swal2-container.swal2-top-end.swal2-backdrop-show:not(.swal2-toast-shown) {
+    background-color: rgba(15, 23, 42, 0.25) !important;
+    backdrop-filter: blur(2px) !important;
+    -webkit-backdrop-filter: blur(2px) !important;
+}
+
+.swal2-container.swal2-top-end .swal2-popup:not(.swal2-toast) {
+    margin: 1.25rem !important;
+    max-width: 24rem !important;
+    padding: 1.5rem 1.25rem !important;
+}
+
+.swal2-container.swal2-top-end .swal2-popup:not(.swal2-toast) .swal2-title {
+    font-size: 1.05rem !important;
+    padding: 0.25rem 0.5rem 0 !important;
+}
+
+.swal2-container.swal2-top-end .swal2-popup:not(.swal2-toast) .swal2-icon {
+    margin: 0.25rem auto 0.5rem !important;
+}
+
+/* Modal Typography */
+.swal2-title {
+    font-family: inherit !important;
+    font-size: 1.25rem !important;
+    font-weight: 700 !important;
+    color: #0f172a !important;
+    letter-spacing: -0.02em !important;
+    padding: 0.5rem 1rem 0 !important;
+}
+
+.swal2-html-container {
+    font-family: inherit !important;
+    font-size: 0.875rem !important;
+    color: #64748b !important;
+    line-height: 1.6 !important;
+    margin: 0.75rem 1rem 0 !important;
+}
+
+/* Action Buttons */
+.swal2-actions {
+    margin-top: 1.5rem !important;
+    gap: 0.625rem !important;
+    padding: 0 0.5rem !important;
+}
+
+.swal2-styled {
+    font-family: inherit !important;
+    font-size: 0.875rem !important;
+    font-weight: 600 !important;
+    padding: 0.6rem 1.25rem !important;
+    border-radius: 0.75rem !important;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05) !important;
+}
+
+.swal2-styled:hover {
+    transform: translateY(-1px) !important;
+    filter: brightness(1.03) !important;
+    box-shadow: 0 4px 10px -2px rgba(15, 23, 42, 0.12) !important;
+}
+
+.swal2-styled:active {
+    transform: scale(0.97) translateY(0) !important;
+}
+
+.swal2-styled:focus {
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.25) !important;
+}
+
+/* Modal Icon */
+.swal2-icon {
+    border-width: 3px !important;
+    margin: 1rem auto 0.5rem !important;
+    transform: scale(0.9) !important;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
 

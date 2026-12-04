@@ -73,6 +73,7 @@
 
         <form id="metricsForm" method="POST" class="py-4 space-y-3">
             @csrf
+            <input type="hidden" id="m_redirect_url" name="redirect_url">
             <div class="grid grid-cols-2 gap-3">
                 <div>
                     <label class="block text-xs font-semibold text-gray-700 mb-1">Views H+30 *</label>
@@ -136,6 +137,7 @@
         <form id="editForm" method="POST" class="py-4 space-y-3">
             @csrf
             @method('PUT')
+            <input type="hidden" id="e_redirect_url" name="redirect_url">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                     <label class="block text-xs font-semibold text-gray-700 mb-1">Tanggal Posting *</label>
@@ -158,12 +160,35 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                    <label class="block text-xs font-semibold text-gray-700 mb-1">Tujuan / Pilar Konten *</label>
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                        <label class="block text-xs font-semibold text-gray-700">Tujuan / Pilar Konten *</label>
+                        @can('content_logs.create')
+                        <button type="button" onclick="toggleEditModalAddPillar()" class="text-[11px] font-bold text-purple-700 hover:text-purple-900 cursor-pointer shrink-0">
+                            + Tambah Pilar Baru
+                        </button>
+                        @endcan
+                    </div>
                     <select id="e_pillar" name="pillar" required class="w-full px-3 py-2 text-xs border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:outline-none">
                         @foreach($pillars as $pillar)
                             <option value="{{ $pillar->value }}">{{ $pillar->value }}</option>
                         @endforeach
                     </select>
+
+                    @can('content_logs.create')
+                    <div id="editModalNewPillarBox" class="hidden mt-2 p-2 bg-purple-50/90 border border-purple-200 rounded-xl space-y-1.5 w-full box-border shadow-xs">
+                        <span class="text-[10px] font-bold text-purple-900 block">Ketik Nama Pilar Baru:</span>
+                        <div class="flex items-center gap-1.5 w-full">
+                            <input type="text" id="edit_modal_new_pillar_name" onkeydown="if(event.key === 'Enter') { event.preventDefault(); submitEditModalNewPillar(); }" placeholder="Nama pilar baru..." class="min-w-0 flex-1 px-2.5 py-1.5 text-xs bg-white border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:outline-none">
+                            <button type="button" onclick="submitEditModalNewPillar()" class="shrink-0 px-2.5 py-1.5 bg-purple-700 hover:bg-purple-800 text-white text-xs font-bold rounded-lg cursor-pointer transition shadow-xs">
+                                Simpan
+                            </button>
+                            <button type="button" onclick="toggleEditModalAddPillar(false)" class="shrink-0 px-2 py-1.5 text-gray-400 hover:text-gray-700 hover:bg-purple-100 rounded-lg cursor-pointer transition text-xs font-bold leading-none" title="Batal">
+                                &times;
+                            </button>
+                        </div>
+                        <p id="editModalNewPillarFeedback" class="text-[10px] text-gray-500 hidden"></p>
+                    </div>
+                    @endcan
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-gray-700 mb-1">Nama PIC</label>
@@ -218,6 +243,7 @@
         const postDateStr = log.post_date ? String(log.post_date).substring(0, 10) : '-';
         document.getElementById('metricsModalSubtitle').textContent = (log.title || '') + ' (Post: ' + postDateStr + ')';
         document.getElementById('metricsForm').action = "{{ url('content-logs') }}/" + log.id + '/metrics';
+        document.getElementById('m_redirect_url').value = window.location.href;
 
         document.getElementById('m_views_h30').value = log.views_h30 || 0;
         document.getElementById('m_viewers_h30').value = log.viewers_h30 || 0;
@@ -233,6 +259,8 @@
 
     function openEditModal(log) {
         document.getElementById('editForm').action = "{{ url('content-logs') }}/" + log.id;
+        document.getElementById('e_redirect_url').value = window.location.href;
+        toggleEditModalAddPillar(false);
 
         document.getElementById('e_post_date').value = log.post_date ? String(log.post_date).substring(0, 10) : '';
         document.getElementById('e_content_type').value = log.content_type || '';
@@ -274,6 +302,84 @@
         document.getElementById('e_notes').value = log.notes || '';
 
         document.getElementById('editModal').classList.remove('hidden');
+    }
+
+    function toggleEditModalAddPillar(show) {
+        const box = document.getElementById('editModalNewPillarBox');
+        if (!box) return;
+        if (show === undefined) {
+            box.classList.toggle('hidden');
+        } else if (show) {
+            box.classList.remove('hidden');
+        } else {
+            box.classList.add('hidden');
+        }
+        if (!box.classList.contains('hidden')) {
+            const input = document.getElementById('edit_modal_new_pillar_name');
+            if (input) input.focus();
+        }
+    }
+
+    function submitEditModalNewPillar() {
+        const input = document.getElementById('edit_modal_new_pillar_name');
+        const feedback = document.getElementById('editModalNewPillarFeedback');
+        if (!input || !input.value.trim()) return;
+
+        const name = input.value.trim();
+        if (feedback) {
+            feedback.textContent = 'Menyimpan pilar baru...';
+            feedback.classList.remove('hidden', 'text-red-600', 'text-green-600');
+            feedback.classList.add('text-gray-500');
+        }
+
+        fetch('{{ route('pillars.store') }}', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                'Accept': 'application/json'
+            },
+            body: JSON.stringify({ name: name })
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success && data.pillar) {
+                if (typeof syncPillarSelects === 'function') {
+                    syncPillarSelects('add', null, data.pillar.name);
+                }
+                const editSelect = document.getElementById('e_pillar');
+                if (editSelect) {
+                    const existing = Array.from(editSelect.options).find(opt => opt.value.toLowerCase() === data.pillar.name.toLowerCase());
+                    if (!existing) {
+                        const opt = document.createElement('option');
+                        opt.value = data.pillar.name;
+                        opt.textContent = data.pillar.name;
+                        editSelect.appendChild(opt);
+                    }
+                    editSelect.value = existing ? existing.value : data.pillar.name;
+                }
+                input.value = '';
+                toggleEditModalAddPillar(false);
+                if (feedback) {
+                    feedback.textContent = '';
+                    feedback.classList.add('hidden');
+                }
+                if (window.Toast) {
+                    window.Toast.fire({ icon: 'success', title: data.message });
+                }
+            } else if (feedback) {
+                feedback.textContent = data.message || 'Gagal menyimpan pilar';
+                feedback.classList.remove('text-gray-500');
+                feedback.classList.add('text-red-600');
+            }
+        })
+        .catch(() => {
+            if (feedback) {
+                feedback.textContent = 'Terjadi kesalahan sistem saat menyimpan pilar.';
+                feedback.classList.remove('text-gray-500');
+                feedback.classList.add('text-red-600');
+            }
+        });
     }
 
     // AJAX Pagination and Filtering

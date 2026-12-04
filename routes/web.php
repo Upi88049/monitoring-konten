@@ -26,6 +26,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::delete('/content-logs/{contentLog}', [ContentLogController::class, 'destroy'])->name('content-logs.destroy')->middleware('can:content_logs.delete');
     Route::post('/content-logs/{contentLog}/metrics', [ContentLogController::class, 'updateMetrics'])->name('content-logs.metrics')->middleware('can:content_logs.edit');
     Route::post('/pillars', [ContentLogController::class, 'storePillar'])->name('pillars.store')->middleware('can:content_logs.create');
+    Route::put('/pillars', [ContentLogController::class, 'updatePillar'])->name('pillars.update')->middleware('can:content_logs.create');
+    Route::delete('/pillars', [ContentLogController::class, 'destroyPillar'])->name('pillars.destroy')->middleware('can:content_logs.create');
 
     // Integrasi Data (Import & Export)
     Route::post('/import/upload', [ContentImportExportController::class, 'upload'])->name('import.upload')->middleware('can:import.create');

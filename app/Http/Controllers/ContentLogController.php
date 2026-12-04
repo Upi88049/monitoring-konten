@@ -11,6 +11,7 @@ use Illuminate\Contracts\View\View;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rules\Enum;
 
 class ContentLogController extends Controller
@@ -120,6 +121,104 @@ class ContentLogController extends Controller
     }
 
     /**
+     * Perbarui nama pilar konten via AJAX dan sinkronkan ke ContentLog terkait.
+     */
+    public function updatePillar(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'old_name' => 'required|string|max:100',
+            'name' => 'required|string|max:100',
+        ]);
+
+        $oldName = trim($validated['old_name']);
+        $newName = trim($validated['name']);
+
+        $pillar = Pillar::where('name', $oldName)->first();
+        if (! $pillar) {
+            return response()->json([
+                'success' => false,
+                'message' => "Pilar '{$oldName}' tidak ditemukan.",
+            ], 404);
+        }
+
+        if ($oldName !== $newName && Pillar::where('name', $newName)->where('id', '!=', $pillar->id)->exists()) {
+            return response()->json([
+                'success' => false,
+                'message' => "Pilar '{$newName}' sudah ada.",
+            ], 422);
+        }
+
+        $updatedCount = 0;
+
+        if ($oldName !== $newName) {
+            DB::transaction(function () use ($pillar, $oldName, $newName, &$updatedCount): void {
+                $pillar->update(['name' => $newName]);
+                $updatedCount = ContentLog::where('pillar', $oldName)->update(['pillar' => $newName]);
+            });
+
+            ActivityLogger::log(
+                action: 'pillar_update',
+                module: 'Pilar Konten',
+                description: "Mengubah pilar '{$oldName}' menjadi '{$newName}' ({$updatedCount} konten diperbarui).",
+                properties: [
+                    'pillar_id' => $pillar->id,
+                    'old_name' => $oldName,
+                    'new_name' => $newName,
+                    'updated_contents' => $updatedCount,
+                ]
+            );
+        }
+
+        return response()->json([
+            'success' => true,
+            'message' => "Pilar '{$oldName}' berhasil diubah menjadi '{$newName}'.",
+            'old_name' => $oldName,
+            'updated_contents' => $updatedCount,
+            'pillar' => [
+                'id' => $pillar->id,
+                'name' => $pillar->name,
+                'value' => $pillar->name,
+            ],
+        ]);
+    }
+
+    /**
+     * Hapus pilar dari daftar pilihan tanpa mengubah data ContentLog yang sudah ada.
+     */
+    public function destroyPillar(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'name' => 'required|string|max:100',
+        ]);
+
+        $name = trim($validated['name']);
+        $pillar = Pillar::where('name', $name)->first();
+
+        if (! $pillar) {
+            return response()->json([
+                'success' => false,
+                'message' => "Pilar '{$name}' tidak ditemukan.",
+            ], 404);
+        }
+
+        $pillarId = $pillar->id;
+        $pillar->delete();
+
+        ActivityLogger::log(
+            action: 'pillar_delete',
+            module: 'Pilar Konten',
+            description: "Menghapus pilar '{$name}' dari daftar pilihan pilar.",
+            properties: ['pillar_id' => $pillarId, 'name' => $name]
+        );
+
+        return response()->json([
+            'success' => true,
+            'message' => "Pilar '{$name}' berhasil dihapus dari daftar pilihan.",
+            'deleted_name' => $name,
+        ]);
+    }
+
+    /**
      * Simpan konten baru.
      */
     public function store(Request $request): RedirectResponse
@@ -175,7 +274,7 @@ class ContentLogController extends Controller
             properties: ['content_id' => $contentLog->id, 'title' => $contentLog->title]
         );
 
-        return redirect()->route('content-logs.index')
+        return $this->redirectAfterMutation($request)
             ->with('success', 'Data konten berhasil diperbarui.');
     }
 
@@ -205,14 +304,14 @@ class ContentLogController extends Controller
             properties: ['content_id' => $contentLog->id, 'title' => $contentLog->title, 'views_h30' => $validated['views_h30'], 'er' => $contentLog->engagement_rate]
         );
 
-        return redirect()->route('content-logs.index')
+        return $this->redirectAfterMutation($request)
             ->with('success', "Metrik H+30 untuk '{$contentLog->title}' berhasil disimpan.");
     }
 
     /**
      * Hapus data konten.
      */
-    public function destroy(ContentLog $contentLog): RedirectResponse
+    public function destroy(Request $request, ContentLog $contentLog): RedirectResponse
     {
         $title = $contentLog->title;
         $id = $contentLog->id;
@@ -225,7 +324,26 @@ class ContentLogController extends Controller
             properties: ['content_id' => $id, 'title' => $title]
         );
 
-        return redirect()->route('content-logs.index')
+        return $this->redirectAfterMutation($request)
             ->with('success', "Konten '{$title}' berhasil dihapus.");
+    }
+
+    /**
+     * Redirect kembali ke halaman index dengan mempertahankan query parameter jika tersedia.
+     */
+    private function redirectAfterMutation(Request $request): RedirectResponse
+    {
+        $redirectUrl = $request->input('redirect_url');
+        if (is_string($redirectUrl) && $redirectUrl !== '' && str_starts_with($redirectUrl, url('/'))) {
+            return redirect()->to($redirectUrl);
+        }
+
+        $previous = url()->previous();
+        $indexUrl = route('content-logs.index');
+        if (str_starts_with($previous, $indexUrl)) {
+            return redirect()->to($previous);
+        }
+
+        return redirect()->route('content-logs.index');
     }
 }

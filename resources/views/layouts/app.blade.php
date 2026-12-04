@@ -79,50 +79,50 @@
 <body class="text-gray-800 antialiased min-h-screen flex flex-col">
     <div class="flex min-h-screen">
         <!-- Sidebar Navigation -->
-        <aside id="sidebar" class="w-64 bg-white border-r border-gray-200 shrink-0 flex flex-col fixed inset-y-0 left-0 z-40 lg:static transition-[margin,transform] duration-300 ease-in-out -translate-x-full lg:translate-x-0">
+        <aside id="sidebar" class="w-56 bg-white border-r border-gray-200 shrink-0 flex flex-col fixed inset-y-0 left-0 z-40 lg:static transition-[margin,transform] duration-300 ease-in-out -translate-x-full lg:translate-x-0">
             <!-- Brand Logo -->
-            <div class="h-18 px-6 flex items-center justify-between border-b border-gray-100">
-                <a href="{{ route('dashboard') }}" class="flex items-center gap-3 group">
-                    <img src="{{ asset('assets/logo-dharma.png') }}" alt="Logo Dharma Group" class="w-10 h-10 object-contain shrink-0 group-hover:scale-105 transition-transform duration-200">
+            <div class="h-16 px-4 flex items-center justify-between border-b border-gray-100">
+                <a href="{{ route('dashboard') }}" class="flex items-center gap-2.5 group">
+                    <img src="{{ asset('assets/logo-dharma.png') }}" alt="Logo Dharma Group" class="w-9 h-9 object-contain shrink-0 group-hover:scale-105 transition-transform duration-200">
                     <div>
-                        <div class="font-extrabold text-gray-900 tracking-tight text-sm">DHARMA GROUP</div>
-                        <div class="text-[11px] text-gray-500 font-medium">IG Content Analytics</div>
+                        <div class="font-extrabold text-gray-900 tracking-tight text-xs">DHARMA GROUP</div>
+                        <div class="text-[10px] text-gray-500 font-medium">IG Content Analytics</div>
                     </div>
                 </a>
-                <button id="closeSidebarBtn" type="button" class="text-gray-400 hover:text-gray-600 p-1.5 rounded-lg hover:bg-gray-100 transition cursor-pointer" title="Tutup / Collapse Sidebar">
-                    <svg class="w-5 h-5 hidden lg:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 19l-7-7 7-7m8 14l-7-7 7-7"></path></svg>
-                    <svg class="w-6 h-6 lg:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                <button id="closeSidebarBtn" type="button" class="text-gray-400 hover:text-gray-600 p-1 rounded-lg hover:bg-gray-100 transition cursor-pointer" title="Tutup / Collapse Sidebar">
+                    <svg class="w-4 h-4 hidden lg:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 19l-7-7 7-7m8 14l-7-7 7-7"></path></svg>
+                    <svg class="w-5 h-5 lg:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
                 </button>
             </div>
 
             <!-- Navigation Links -->
-            <nav class="flex-1 p-4 space-y-1.5 overflow-y-auto">
-                <div class="px-3 pt-2 pb-1 text-[11px] font-semibold tracking-wider text-gray-400 uppercase">Menu Utama</div>
+            <nav class="flex-1 p-3 space-y-1 overflow-y-auto">
+                <div class="px-2.5 pt-2 pb-1 text-[10px] font-semibold tracking-wider text-gray-400 uppercase">Menu Utama</div>
 
                 @can('dashboard.view')
                 <div x-data="{ open: {{ request()->routeIs('dashboard*') || request()->is('/') ? 'true' : 'false' }} }" class="space-y-1">
-                    <button @click="open = !open" type="button" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl font-medium text-sm transition-colors cursor-pointer {{ request()->routeIs('dashboard*') || request()->is('/') ? 'bg-purple-50 text-purple-700 font-semibold shadow-xs' : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900' }}">
-                        <div class="flex items-center gap-3">
-                            <svg class="w-5 h-5 {{ request()->routeIs('dashboard*') || request()->is('/') ? 'text-purple-600' : 'text-gray-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <button @click="open = !open" type="button" class="w-full flex items-center justify-between px-3 py-2 rounded-xl font-medium text-xs transition-colors cursor-pointer {{ request()->routeIs('dashboard*') || request()->is('/') ? 'bg-purple-50 text-purple-700 font-semibold shadow-xs' : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900' }}">
+                        <div class="flex items-center gap-2.5">
+                            <svg class="w-4 h-4 shrink-0 {{ request()->routeIs('dashboard*') || request()->is('/') ? 'text-purple-600' : 'text-gray-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
                             </svg>
                             <span>KPI Dashboard</span>
                         </div>
-                        <svg class="w-4 h-4 transition-transform duration-200" :class="{ 'rotate-180': open }" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg class="w-3.5 h-3.5 transition-transform duration-200" :class="{ 'rotate-180': open }" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                         </svg>
                     </button>
 
-                    <div x-show="open" x-cloak class="pl-4 pr-1 py-1 space-y-1">
+                    <div x-show="open" x-cloak class="pl-3.5 pr-1 py-0.5 space-y-0.5">
                         <!-- Sub Menu 1 -->
-                        <a href="{{ route('dashboard.overview') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg font-medium text-xs transition-colors {{ request()->routeIs('dashboard.overview') || (request()->routeIs('dashboard') && !request()->routeIs('dashboard.composition')) || request()->is('/') ? 'bg-purple-100/70 text-purple-900 font-bold shadow-xs' : 'text-gray-500 hover:bg-gray-50 hover:text-gray-900' }}">
-                            <span class="w-1.5 h-1.5 rounded-full {{ request()->routeIs('dashboard.overview') || (request()->routeIs('dashboard') && !request()->routeIs('dashboard.composition')) || request()->is('/') ? 'bg-purple-700' : 'bg-gray-300' }}"></span>
+                        <a href="{{ route('dashboard.overview') }}" class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg font-medium text-[11px] transition-colors {{ request()->routeIs('dashboard.overview') || (request()->routeIs('dashboard') && !request()->routeIs('dashboard.composition')) || request()->is('/') ? 'bg-purple-100/70 text-purple-900 font-bold shadow-xs' : 'text-gray-500 hover:bg-gray-50 hover:text-gray-900' }}">
+                            <span class="w-1.5 h-1.5 rounded-full shrink-0 {{ request()->routeIs('dashboard.overview') || (request()->routeIs('dashboard') && !request()->routeIs('dashboard.composition')) || request()->is('/') ? 'bg-purple-700' : 'bg-gray-300' }}"></span>
                             <span>Performa & Tren Konten</span>
                         </a>
 
                         <!-- Sub Menu 2 -->
-                        <a href="{{ route('dashboard.composition') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg font-medium text-xs transition-colors {{ request()->routeIs('dashboard.composition') ? 'bg-purple-100/70 text-purple-900 font-bold shadow-xs' : 'text-gray-500 hover:bg-gray-50 hover:text-gray-900' }}">
-                            <span class="w-1.5 h-1.5 rounded-full {{ request()->routeIs('dashboard.composition') ? 'bg-purple-700' : 'bg-gray-300' }}"></span>
+                        <a href="{{ route('dashboard.composition') }}" class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg font-medium text-[11px] transition-colors {{ request()->routeIs('dashboard.composition') ? 'bg-purple-100/70 text-purple-900 font-bold shadow-xs' : 'text-gray-500 hover:bg-gray-50 hover:text-gray-900' }}">
+                            <span class="w-1.5 h-1.5 rounded-full shrink-0 {{ request()->routeIs('dashboard.composition') ? 'bg-purple-700' : 'bg-gray-300' }}"></span>
                             <span>Komposisi & Efektivitas Konten</span>
                         </a>
                     </div>
@@ -131,9 +131,9 @@
 
                 @can('content_logs.view')
                 <!-- Kalender Konten -->
-                <a href="{{ route('calendar.index') }}" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl font-medium text-sm transition-colors {{ request()->routeIs('calendar.*') ? 'bg-purple-50 text-purple-700 font-semibold shadow-xs' : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900' }}">
-                    <div class="flex items-center gap-3">
-                        <svg class="w-5 h-5 {{ request()->routeIs('calendar.*') ? 'text-purple-600' : 'text-gray-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <a href="{{ route('calendar.index') }}" class="flex items-center justify-between px-3 py-2 rounded-xl font-medium text-xs transition-colors {{ request()->routeIs('calendar.*') ? 'bg-purple-50 text-purple-700 font-semibold shadow-xs' : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900' }}">
+                    <div class="flex items-center gap-2.5">
+                        <svg class="w-4 h-4 shrink-0 {{ request()->routeIs('calendar.*') ? 'text-purple-600' : 'text-gray-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
                         </svg>
                         <span>Kalender Konten</span>
@@ -141,25 +141,25 @@
                 </a>
 
                 <!-- Master Log Konten -->
-                <a href="{{ route('content-logs.index') }}" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl font-medium text-sm transition-colors {{ request()->routeIs('content-logs.*') ? 'bg-purple-50 text-purple-700 font-semibold shadow-xs' : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900' }}">
-                    <div class="flex items-center gap-3">
-                        <svg class="w-5 h-5 {{ request()->routeIs('content-logs.*') ? 'text-purple-600' : 'text-gray-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <a href="{{ route('content-logs.index') }}" class="flex items-center justify-between px-3 py-2 rounded-xl font-medium text-xs transition-colors {{ request()->routeIs('content-logs.*') ? 'bg-purple-50 text-purple-700 font-semibold shadow-xs' : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900' }}">
+                    <div class="flex items-center gap-2.5">
+                        <svg class="w-4 h-4 shrink-0 {{ request()->routeIs('content-logs.*') ? 'text-purple-600' : 'text-gray-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
                         </svg>
                         <span>Master Log Konten</span>
                     </div>
                     @if(($pendingH30Count ?? 0) > 0)
-                        <span class="bg-amber-100 text-amber-800 text-xs px-2 py-0.5 rounded-full font-bold">{{ $pendingH30Count }}</span>
+                        <span class="bg-amber-100 text-amber-800 text-[10px] px-1.5 py-0.5 rounded-full font-bold">{{ $pendingH30Count }}</span>
                     @endif
                 </a>
                 @endcan
 
                 @if(auth()->user()?->can('import.create') || auth()->user()?->can('export.view'))
-                <div class="px-3 pt-6 pb-1 text-[11px] font-semibold tracking-wider text-gray-400 uppercase">Integrasi & Laporan</div>
+                <div class="px-2.5 pt-5 pb-1 text-[10px] font-semibold tracking-wider text-gray-400 uppercase">Integrasi & Laporan</div>
 
                 @can('import.create')
-                <button type="button" onclick="document.getElementById('importModal').classList.remove('hidden')" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium text-sm text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors text-left cursor-pointer">
-                    <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <button type="button" onclick="document.getElementById('importModal').classList.remove('hidden')" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-xs text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors text-left cursor-pointer">
+                    <svg class="w-4 h-4 shrink-0 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path>
                     </svg>
                     <span>Import Excel</span>
@@ -167,8 +167,8 @@
                 @endcan
 
                 @can('export.view')
-                <a href="{{ route('export.csv') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium text-sm text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors">
-                    <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <a href="{{ route('export.csv') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-xs text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors">
+                    <svg class="w-4 h-4 shrink-0 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
                     </svg>
                     <span>Export CSV / Excel</span>
@@ -177,11 +177,11 @@
                 @endif
 
                 @if(auth()->user()?->can('roles.manage') || auth()->user()?->can('users.manage') || auth()->user()?->can('activity_logs.view'))
-                <div class="px-3 pt-6 pb-1 text-[11px] font-semibold tracking-wider text-gray-400 uppercase">Manajemen Sistem & Akses</div>
+                <div class="px-2.5 pt-5 pb-1 text-[10px] font-semibold tracking-wider text-gray-400 uppercase">Manajemen Sistem & Akses</div>
 
                 @can('roles.manage')
-                <a href="{{ route('roles.index') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium text-sm transition-colors {{ request()->routeIs('roles.*') ? 'bg-purple-50 text-purple-700 font-semibold shadow-xs' : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900' }}">
-                    <svg class="w-5 h-5 {{ request()->routeIs('roles.*') ? 'text-purple-600' : 'text-gray-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <a href="{{ route('roles.index') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-xs transition-colors {{ request()->routeIs('roles.*') ? 'bg-purple-50 text-purple-700 font-semibold shadow-xs' : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900' }}">
+                    <svg class="w-4 h-4 shrink-0 {{ request()->routeIs('roles.*') ? 'text-purple-600' : 'text-gray-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
                     </svg>
                     <span>Kelola Role & Akses</span>
@@ -189,8 +189,8 @@
                 @endcan
 
                 @can('users.manage')
-                <a href="{{ route('users.index') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium text-sm transition-colors {{ request()->routeIs('users.*') ? 'bg-purple-50 text-purple-700 font-semibold shadow-xs' : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900' }}">
-                    <svg class="w-5 h-5 {{ request()->routeIs('users.*') ? 'text-purple-600' : 'text-gray-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <a href="{{ route('users.index') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-xs transition-colors {{ request()->routeIs('users.*') ? 'bg-purple-50 text-purple-700 font-semibold shadow-xs' : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900' }}">
+                    <svg class="w-4 h-4 shrink-0 {{ request()->routeIs('users.*') ? 'text-purple-600' : 'text-gray-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
                     </svg>
                     <span>Kelola Pengguna</span>
@@ -198,8 +198,8 @@
                 @endcan
 
                 @can('activity_logs.view')
-                <a href="{{ route('activity-logs.index') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium text-sm transition-colors {{ request()->routeIs('activity-logs.*') ? 'bg-purple-50 text-purple-700 font-semibold shadow-xs' : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900' }}">
-                    <svg class="w-5 h-5 {{ request()->routeIs('activity-logs.*') ? 'text-purple-600' : 'text-gray-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <a href="{{ route('activity-logs.index') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-xs transition-colors {{ request()->routeIs('activity-logs.*') ? 'bg-purple-50 text-purple-700 font-semibold shadow-xs' : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900' }}">
+                    <svg class="w-4 h-4 shrink-0 {{ request()->routeIs('activity-logs.*') ? 'text-purple-600' : 'text-gray-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                     </svg>
                     <span>Log Aktivitas</span>
@@ -207,10 +207,10 @@
                 @endcan
                 @endif
 
-                <div class="px-3 pt-6 pb-1 text-[11px] font-semibold tracking-wider text-gray-400 uppercase">Akun & Preferensi</div>
+                <div class="px-2.5 pt-5 pb-1 text-[10px] font-semibold tracking-wider text-gray-400 uppercase">Akun & Preferensi</div>
 
-                <a href="{{ route('profile.edit') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium text-sm transition-colors {{ request()->routeIs('profile.*') ? 'bg-purple-50 text-purple-700 font-semibold shadow-xs' : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900' }}">
-                    <svg class="w-5 h-5 {{ request()->routeIs('profile.*') ? 'text-purple-600' : 'text-gray-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <a href="{{ route('profile.edit') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium text-xs transition-colors {{ request()->routeIs('profile.*') ? 'bg-purple-50 text-purple-700 font-semibold shadow-xs' : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900' }}">
+                    <svg class="w-4 h-4 shrink-0 {{ request()->routeIs('profile.*') ? 'text-purple-600' : 'text-gray-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
                     </svg>
                     <span>Profil Saya</span>
@@ -218,17 +218,17 @@
             </nav>
 
             <!-- Bottom User & Company Info -->
-            <div class="p-3 border-t border-gray-100 bg-gray-50/50 space-y-2">
+            <div class="p-2.5 border-t border-gray-100 bg-gray-50/50 space-y-2">
                 @auth
-                <div class="rounded-xl p-3 bg-white border border-gray-200/70 shadow-xs">
+                <div class="rounded-xl p-2.5 bg-white border border-gray-200/70 shadow-xs">
                     <div class="flex items-center justify-between">
-                        <div class="flex items-center gap-2.5 overflow-hidden">
-                            <div class="w-8 h-8 rounded-full bg-purple-600 text-white font-bold text-xs flex items-center justify-center shrink-0">
+                        <div class="flex items-center gap-2 overflow-hidden">
+                            <div class="w-7 h-7 rounded-full bg-purple-600 text-white font-bold text-[11px] flex items-center justify-center shrink-0">
                                 {{ strtoupper(substr(Auth::user()->name, 0, 2)) }}
                             </div>
                             <div class="overflow-hidden">
-                                <div class="text-xs font-bold text-gray-900 truncate">{{ Auth::user()->name }}</div>
-                                <div class="text-[11px] text-gray-500 truncate">{{ Auth::user()->email }}</div>
+                                <div class="text-[11px] font-bold text-gray-900 truncate">{{ Auth::user()->name }}</div>
+                                <div class="text-[10px] text-gray-500 truncate">{{ Auth::user()->email }}</div>
                             </div>
                         </div>
                     </div>
@@ -236,32 +236,32 @@
                     <!-- Role Badge -->
                     <div class="mt-2">
                         @if(Auth::user()->isSuperAdmin())
-                            <span class="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-purple-100 text-purple-800">
+                            <span class="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded-md bg-purple-100 text-purple-800">
                                 🛡️ Super Admin
                             </span>
                         @else
-                            <span class="inline-flex items-center gap-1 text-[10px] font-bold tracking-wider px-2 py-0.5 rounded-md bg-gray-100 text-gray-700">
+                            <span class="inline-flex items-center gap-1 text-[10px] font-bold tracking-wider px-1.5 py-0.5 rounded-md bg-gray-100 text-gray-700">
                                 {{ Auth::user()->role?->label ?? 'User' }}
                             </span>
                         @endif
                     </div>
 
-                    <div class="mt-2 pt-2 border-t border-gray-100 flex items-center justify-between text-xs">
+                    <div class="mt-2 pt-2 border-t border-gray-100 flex items-center justify-between text-[11px]">
                         <a href="{{ route('profile.edit') }}" class="text-purple-700 hover:text-purple-900 font-medium flex items-center gap-1">
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
                             <span>Profil</span>
                         </a>
                         <form method="POST" action="{{ route('logout') }}" class="inline">
                             @csrf
                             <button type="submit" class="text-red-600 hover:text-red-800 font-medium flex items-center gap-1 cursor-pointer">
-                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
+                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
                                 <span>Logout</span>
                             </button>
                         </form>
                     </div>
                 </div>
                 @endauth
-                <div class="px-2 text-[11px] text-gray-400 flex items-center justify-between">
+                <div class="px-1.5 text-[10px] text-gray-400 flex items-center justify-between">
                     <span>PT Dharma Polimetal Tbk</span>
                     <span>HR Branding</span>
                 </div>
@@ -368,29 +368,9 @@
                 </div>
             </header>
 
-            <!-- Notification Messages -->
-            <div class="px-4 sm:px-6 lg:px-8 pt-4">
-                @if(session('success'))
-                    <div class="flex items-center justify-between p-4 mb-3 text-sm text-green-800 rounded-xl bg-green-50 border border-green-200" role="alert">
-                        <div class="flex items-center gap-2">
-                            <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                            <span>{{ session('success') }}</span>
-                        </div>
-                        <button type="button" onclick="this.parentElement.remove()" class="text-green-500 hover:text-green-700">&times;</button>
-                    </div>
-                @endif
-
-                @if(session('error'))
-                    <div class="flex items-center justify-between p-4 mb-3 text-sm text-red-800 rounded-xl bg-red-50 border border-red-200" role="alert">
-                        <div class="flex items-center gap-2">
-                            <svg class="w-5 h-5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                            <span>{{ session('error') }}</span>
-                        </div>
-                        <button type="button" onclick="this.parentElement.remove()" class="text-red-500 hover:text-red-700">&times;</button>
-                    </div>
-                @endif
-
-                @if($errors->any())
+            <!-- Validation Error Messages -->
+            @if($errors->any())
+                <div class="px-4 sm:px-6 lg:px-8 pt-4">
                     <div class="p-4 mb-3 text-sm text-red-800 rounded-xl bg-red-50 border border-red-200" role="alert">
                         <div class="flex items-center justify-between mb-1.5">
                             <div class="flex items-center gap-2 font-bold text-xs text-red-900">
@@ -405,8 +385,8 @@
                             @endforeach
                         </ul>
                     </div>
-                @endif
-            </div>
+                </div>
+            @endif
 
             <!-- Page Body -->
             <main class="flex-1 p-4 sm:p-6 lg:p-8">
@@ -499,11 +479,19 @@
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                        <div class="flex items-center justify-between mb-1">
+                        <div class="flex items-center justify-between gap-2 mb-1">
                             <label class="block text-xs font-semibold text-gray-700">Tujuan / Pilar Konten *</label>
-                            <button type="button" onclick="toggleAddPillarInput()" class="text-[11px] font-bold text-purple-700 hover:text-purple-900 cursor-pointer">
-                                + Tambah Pilar Baru
-                            </button>
+                            <div class="flex items-center gap-2 shrink-0">
+                                <button type="button" onclick="toggleAddPillarInput()" class="text-[11px] font-bold text-purple-700 hover:text-purple-900 cursor-pointer">
+                                    + Tambah Pilar Baru
+                                </button>
+                                <button type="button" onclick="toggleEditPillarInput()" class="text-[11px] font-bold text-amber-600 hover:text-amber-800 cursor-pointer" title="Edit pilar yang dipilih">
+                                    Edit
+                                </button>
+                                <button type="button" onclick="deleteSelectedPillar()" class="text-[11px] font-bold text-rose-600 hover:text-rose-800 cursor-pointer" title="Hapus pilar yang dipilih">
+                                    Hapus
+                                </button>
+                            </div>
                         </div>
                         <select id="modal_pillar_select" name="pillar" required class="w-full px-3 py-2 text-xs border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:outline-none">
                             @foreach($availablePillars ?? \App\Models\Pillar::allPillars() as $pillar)
@@ -524,6 +512,22 @@
                                 </button>
                             </div>
                             <p id="newPillarFeedback" class="text-[10px] text-gray-500 hidden"></p>
+                        </div>
+
+                        <!-- Box Edit Pilar Inline -->
+                        <div id="editPillarBox" class="hidden mt-2 p-2 bg-amber-50/90 border border-amber-200 rounded-xl space-y-1.5 w-full box-border shadow-xs">
+                            <span class="text-[10px] font-bold text-amber-900 block">Edit Nama Pilar (<span id="edit_pillar_old_label"></span>):</span>
+                            <input type="hidden" id="edit_pillar_old_name">
+                            <div class="flex items-center gap-1.5 w-full">
+                                <input type="text" id="edit_pillar_name" onkeydown="if(event.key === 'Enter') { event.preventDefault(); submitEditPillar(); }" placeholder="Nama pilar..." class="min-w-0 flex-1 px-2.5 py-1.5 text-xs bg-white border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:outline-none">
+                                <button type="button" onclick="submitEditPillar()" class="shrink-0 px-2.5 py-1.5 bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold rounded-lg cursor-pointer transition shadow-xs">
+                                    Simpan
+                                </button>
+                                <button type="button" onclick="toggleEditPillarInput(false)" class="shrink-0 px-2 py-1.5 text-gray-400 hover:text-gray-700 hover:bg-amber-100 rounded-lg cursor-pointer transition text-xs font-bold leading-none" title="Batal">
+                                    &times;
+                                </button>
+                            </div>
+                            <p id="editPillarFeedback" class="text-[10px] text-gray-500 hidden"></p>
                         </div>
                     </div>
                     <div>
@@ -627,14 +631,14 @@
         if (window.innerWidth >= 1024 && sidebar) {
             const isCollapsed = localStorage.getItem('sidebar_collapsed') === 'true';
             if (isCollapsed) {
-                sidebar.classList.add('lg:-ml-64');
+                sidebar.classList.add('lg:-ml-56');
             }
         }
 
         function toggleSidebar() {
             if (window.innerWidth >= 1024) {
-                sidebar.classList.toggle('lg:-ml-64');
-                const collapsed = sidebar.classList.contains('lg:-ml-64');
+                sidebar.classList.toggle('lg:-ml-56');
+                const collapsed = sidebar.classList.contains('lg:-ml-56');
                 localStorage.setItem('sidebar_collapsed', collapsed ? 'true' : 'false');
             } else {
                 sidebar.classList.toggle('-translate-x-full');
@@ -644,7 +648,7 @@
 
         function closeSidebar() {
             if (window.innerWidth >= 1024) {
-                sidebar.classList.add('lg:-ml-64');
+                sidebar.classList.add('lg:-ml-56');
                 localStorage.setItem('sidebar_collapsed', 'true');
             } else {
                 sidebar.classList.add('-translate-x-full');
@@ -656,9 +660,46 @@
         if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
         if (backdrop) backdrop.addEventListener('click', closeSidebar);
 
-        // Helper fungsi Tambah Pilar Baru inline
+        // Helper fungsi Tambah, Edit, Hapus Pilar inline
+        function syncPillarSelects(action, oldName, newName) {
+            const selects = [
+                document.getElementById('modal_pillar_select'),
+                document.getElementById('e_pillar'),
+                ...document.querySelectorAll('select[name="pillar"]')
+            ].filter((el, idx, arr) => el && arr.indexOf(el) === idx);
+
+            selects.forEach(select => {
+                if (action === 'add' && newName) {
+                    const exists = Array.from(select.options).some(opt => opt.value.toLowerCase() === newName.toLowerCase());
+                    if (!exists) {
+                        const opt = document.createElement('option');
+                        opt.value = newName;
+                        opt.textContent = newName;
+                        select.appendChild(opt);
+                    }
+                } else if (action === 'update' && oldName && newName) {
+                    Array.from(select.options).forEach(opt => {
+                        if (opt.value === oldName) {
+                            opt.value = newName;
+                            opt.textContent = newName;
+                        }
+                    });
+                    if (select.value === oldName) {
+                        select.value = newName;
+                    }
+                } else if (action === 'delete' && oldName) {
+                    Array.from(select.options).forEach(opt => {
+                        if (opt.value === oldName && opt.value !== '') {
+                            opt.remove();
+                        }
+                    });
+                }
+            });
+        }
+
         function toggleAddPillarInput(show) {
             const box = document.getElementById('newPillarBox');
+            const editBox = document.getElementById('editPillarBox');
             if (!box) return;
             if (show === undefined) {
                 box.classList.toggle('hidden');
@@ -668,8 +709,163 @@
                 box.classList.add('hidden');
             }
             if (!box.classList.contains('hidden')) {
+                if (editBox) editBox.classList.add('hidden');
                 const input = document.getElementById('new_pillar_name');
                 if (input) input.focus();
+            }
+        }
+
+        function toggleEditPillarInput(show) {
+            const box = document.getElementById('editPillarBox');
+            const addBox = document.getElementById('newPillarBox');
+            const select = document.getElementById('modal_pillar_select');
+            if (!box || !select) return;
+
+            const currentVal = select.value;
+            if (!currentVal && show !== false) {
+                if (window.Toast) {
+                    window.Toast.fire({ icon: 'warning', title: 'Pilih pilar yang ingin diedit terlebih dahulu.' });
+                }
+                return;
+            }
+
+            if (show === undefined) {
+                box.classList.toggle('hidden');
+            } else if (show) {
+                box.classList.remove('hidden');
+            } else {
+                box.classList.add('hidden');
+            }
+
+            if (!box.classList.contains('hidden')) {
+                if (addBox) addBox.classList.add('hidden');
+                document.getElementById('edit_pillar_old_name').value = currentVal;
+                document.getElementById('edit_pillar_old_label').textContent = currentVal;
+                const input = document.getElementById('edit_pillar_name');
+                if (input) {
+                    input.value = currentVal;
+                    input.focus();
+                    input.select();
+                }
+                const feedback = document.getElementById('editPillarFeedback');
+                if (feedback) {
+                    feedback.textContent = '';
+                    feedback.classList.add('hidden');
+                }
+            }
+        }
+
+        function submitEditPillar() {
+            const oldName = document.getElementById('edit_pillar_old_name')?.value?.trim();
+            const input = document.getElementById('edit_pillar_name');
+            const feedback = document.getElementById('editPillarFeedback');
+            if (!oldName || !input || !input.value.trim()) return;
+
+            const newName = input.value.trim();
+            if (feedback) {
+                feedback.textContent = 'Memperbarui pilar...';
+                feedback.classList.remove('hidden', 'text-red-600', 'text-green-600');
+                feedback.classList.add('text-gray-500');
+            }
+
+            fetch('{{ route('pillars.update') }}', {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({ old_name: oldName, name: newName })
+            })
+            .then(async res => {
+                const data = await res.json();
+                return { ok: res.ok, data };
+            })
+            .then(({ ok, data }) => {
+                if (ok && data.success && data.pillar) {
+                    syncPillarSelects('update', data.old_name, data.pillar.name);
+                    const select = document.getElementById('modal_pillar_select');
+                    if (select) select.value = data.pillar.name;
+                    toggleEditPillarInput(false);
+                    if (window.Toast) {
+                        window.Toast.fire({ icon: 'success', title: data.message });
+                    }
+                } else if (feedback) {
+                    feedback.textContent = data.message || 'Gagal memperbarui pilar.';
+                    feedback.classList.remove('text-gray-500');
+                    feedback.classList.add('text-red-600');
+                }
+            })
+            .catch(() => {
+                if (feedback) {
+                    feedback.textContent = 'Terjadi kesalahan sistem saat memperbarui pilar.';
+                    feedback.classList.remove('text-gray-500');
+                    feedback.classList.add('text-red-600');
+                }
+            });
+        }
+
+        function deleteSelectedPillar() {
+            const select = document.getElementById('modal_pillar_select');
+            if (!select || !select.value) {
+                if (window.Toast) {
+                    window.Toast.fire({ icon: 'warning', title: 'Pilih pilar yang ingin dihapus.' });
+                }
+                return;
+            }
+
+            const pillarName = select.value;
+            const executeDelete = () => {
+                fetch('{{ route('pillars.destroy') }}', {
+                    method: 'DELETE',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({ name: pillarName })
+                })
+                .then(async res => {
+                    const data = await res.json();
+                    return { ok: res.ok, data };
+                })
+                .then(({ ok, data }) => {
+                    if (ok && data.success) {
+                        syncPillarSelects('delete', pillarName, null);
+                        toggleEditPillarInput(false);
+                        if (window.Toast) {
+                            window.Toast.fire({ icon: 'success', title: data.message });
+                        }
+                    } else if (window.Toast) {
+                        window.Toast.fire({ icon: 'error', title: data.message || 'Gagal menghapus pilar.' });
+                    }
+                })
+                .catch(() => {
+                    if (window.Toast) {
+                        window.Toast.fire({ icon: 'error', title: 'Terjadi kesalahan sistem saat menghapus pilar.' });
+                    }
+                });
+            };
+
+            if (window.Swal) {
+                window.Swal.fire({
+                    title: 'Hapus Pilar?',
+                    text: `Pilar "${pillarName}" akan dihapus dari daftar pilihan tanpa mengubah data konten yang sudah ada.`,
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#ef4444',
+                    cancelButtonColor: '#94a3b8',
+                    confirmButtonText: 'Ya, Hapus!',
+                    cancelButtonText: 'Batal',
+                    reverseButtons: true,
+                    focusCancel: true
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        executeDelete();
+                    }
+                });
+            } else {
+                executeDelete();
             }
         }
 
@@ -756,6 +952,38 @@
             }
         });
     </script>
+
+    @if(session('success'))
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                if (window.Swal) {
+                    Swal.fire({
+                        position: "top-end",
+                        icon: "success",
+                        title: {!! json_encode(session('success')) !!},
+                        showConfirmButton: false,
+                        timer: 1500
+                    });
+                }
+            });
+        </script>
+    @endif
+
+    @if(session('error'))
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                if (window.Swal) {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Terjadi Kesalahan',
+                        text: {!! json_encode(session('error')) !!},
+                        confirmButtonText: 'Tutup',
+                        confirmButtonColor: '#ef4444'
+                    });
+                }
+            });
+        </script>
+    @endif
 
     @stack('scripts')
 </body>

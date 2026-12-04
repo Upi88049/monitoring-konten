@@ -178,7 +178,7 @@
             <div class="flex items-center justify-between pb-3 border-b border-gray-100">
                 <div>
                     <h3 class="card-title text-base font-bold text-gray-900">KPI 2 — Tren Engagement Rate (ER %)</h3>
-                    <p class="card-subtitle text-xs text-gray-500">Perbandingan Monthly Aggregate ER vs Rata-rata per Konten vs Benchmark</p>
+                    <p class="card-subtitle text-xs text-gray-500">Perbandingan Monthly Aggregate ER vs Rata-rata per Konten</p>
                 </div>
                 <span class="text-[11px] font-semibold text-teal-700 bg-teal-50 px-2 py-1 rounded-md">Benchmark 1.72%</span>
             </div>

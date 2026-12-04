@@ -189,7 +189,7 @@ class DashboardController extends Controller
             $chartAverageER = $monthlyAverageER;
             $chartBenchmark = array_fill(0, 12, $benchmarkER);
             $chartSubtitleKPI1 = 'Total Interaksi (Bar) vs Total Tayangan H+30 (Line) Seluruh Bulan';
-            $chartSubtitleKPI2 = 'Perbandingan Monthly Aggregate ER vs Rata-rata per Konten vs Benchmark';
+            $chartSubtitleKPI2 = 'Perbandingan Monthly Aggregate ER vs Rata-rata per Konten';
         } else {
             $chartMode = 'monthly';
             $selectedMonthName = $indoMonthFullNames[$selectedMonth] ?? 'Bulan '.$selectedMonth;

@@ -172,6 +172,20 @@
         });
     }
 
+    function submitCalendarFilter(form) {
+        const formData = new FormData(form);
+        const params = new URLSearchParams();
+        for (const [key, value] of formData.entries()) {
+            if (value !== '') {
+                params.append(key, value);
+            }
+        }
+        const query = params.toString();
+        const baseUrl = form.action.split('?')[0];
+        const targetUrl = query ? `${baseUrl}?${query}` : baseUrl;
+        fetchCalendar(targetUrl, true);
+    }
+
     if (calendarContainer) {
         // Intercept clicks on calendar navigation links (prev, next, bulan ini, reset)
         calendarContainer.addEventListener('click', function (e) {
@@ -187,15 +201,7 @@
             const form = e.target.closest('#calendarFilterForm');
             if (form) {
                 e.preventDefault();
-                const formData = new FormData(form);
-                const params = new URLSearchParams();
-                for (const [key, value] of formData.entries()) {
-                    if (value !== '') {
-                        params.append(key, value);
-                    }
-                }
-                const targetUrl = form.action.split('?')[0] + '?' + params.toString();
-                fetchCalendar(targetUrl, true);
+                submitCalendarFilter(form);
             }
         });
 
@@ -205,7 +211,7 @@
             if (select) {
                 const form = select.form || document.getElementById('calendarFilterForm');
                 if (form) {
-                    form.dispatchEvent(new Event('submit', { cancelable: true }));
+                    submitCalendarFilter(form);
                 }
             }
         });

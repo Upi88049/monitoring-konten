@@ -94,7 +94,7 @@
                     </a>
 
                     @if(! $role->is_system && $role->name !== 'super_admin')
-                        <form action="{{ route('roles.destroy', $role) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus role \'{{ $role->label }}\'?');" class="inline">
+                        <form action="{{ route('roles.destroy', $role) }}" method="POST" data-confirm="Apakah Anda yakin ingin menghapus role '{{ $role->label }}'?" class="inline">
                             @csrf
                             @method('DELETE')
                             <button type="submit" class="p-2 text-red-500 hover:text-red-700 hover:bg-red-50 rounded-lg transition" title="Hapus Role">
